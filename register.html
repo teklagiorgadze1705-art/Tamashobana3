@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ka" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="description" content="თამაშობანა — შექმენი ანგარიში, შეინახე რჩეული თამაშები და გაუზიარე კოდი მეგობრებს.">
+  <title>რეგისტრაცია — თამაშობანა</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.dataset.startTab = location.hash === "#login" ? "login" : "register";
+  </script>
+  <noscript><style>.js .pitch,.js .auth-card{opacity:1!important;animation:none!important;transform:none!important}</style></noscript>
+  <style>
+    /* პალიტრა იგივეა, რაც index.html-ის :root-ში */
+    :root {
+      --bg-main: #0B0F19;
+      --bg-card: #1E2235;
+      --bg-card-hover: #2A2F48;
+      --bg-elevated: #141826;
+      --bg-footer: #070A12;
+      --color-primary: #F59E0B;
+      --color-primary-hover: #D97706;
+      --color-primary-soft: #FCD34D;
+      --color-secondary: #8B5CF6;
+      --color-secondary-mid: #6D28D9;
+      --color-secondary-deep: #5B21B6;
+      --color-secondary-soft: #C4B5FD;
+      --color-success: #10B981;
+      --color-success-hover: #059669;
+      --color-accent: #EC4899;
+      --color-accent-deep: #BE185D;
+      --color-accent-soft: #F9A8D4;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --line: rgba(255, 255, 255, 0.08);
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+      --glow-gold: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 10px 28px rgba(245, 158, 11, 0.28);
+      --glow-violet: 0 0 0 1px rgba(139, 92, 246, 0.5), 0 10px 28px rgba(139, 92, 246, 0.3);
+      --glow-violet-soft: rgba(139, 92, 246, 0.28);
+      --glow-gold-soft: rgba(245, 158, 11, 0.16);
+      --overlay: rgba(0, 0, 0, 0.6);
+      --focus-ring: 0 0 0 4px rgba(245, 158, 11, 0.32);
+      --menu-radius: 12px;
+      --menu-item-radius: 8px;
+      --menu-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.42);
+      --menu-hover: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      --menu-active: color-mix(in srgb, var(--color-primary) 18%, transparent);
+      --accent: var(--color-primary);
+      --peach: rgba(139, 92, 246, 0.16);
+      --radius-btn: 9999px;
+      --radius-field: 14px;
+      --max: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: "Noto Sans Georgian", "Segoe UI", Sylfaen, sans-serif;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; color-scheme: dark; }
+    * { scrollbar-color: var(--bg-card-hover) var(--bg-main); }
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-card-hover); border: 3px solid var(--bg-main); border-radius: 999px; }
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--color-secondary-deep); color: var(--text-main); }
+    ::placeholder { color: var(--text-muted); opacity: 1; }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: absolute; left: 12px; top: -48px; z-index: 200;
+      background: var(--bg-card); color: var(--text-main);
+      padding: 8px 14px; border-radius: var(--radius-btn);
+    }
+    .skip:focus { top: 12px; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    [hidden] { display: none !important; }
+    body.lock { overflow: hidden; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: var(--radius-btn); padding: 12px 22px;
+      font-weight: 700; line-height: 1.2; min-height: 48px;
+      transition: background 240ms ease-out, color 240ms ease-out, box-shadow 240ms ease-out, transform 240ms ease-out;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary { background: var(--color-primary); color: var(--bg-main); }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--color-primary-hover); box-shadow: var(--glow-gold); }
+    .btn-secondary { background: transparent; color: var(--text-main); box-shadow: inset 0 0 0 1.5px var(--line); }
+    .btn-secondary:hover, .btn-secondary:focus-visible { box-shadow: inset 0 0 0 1.5px var(--color-secondary), var(--glow-violet); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.72; cursor: progress; transform: none; }
+    .btn-block { width: 100%; }
+    .spinner { animation: spin 700ms linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .icon-btn {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border: 0; border-radius: var(--radius-btn); background: transparent; color: var(--text-main);
+    }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .info-bar { background: linear-gradient(90deg, var(--color-secondary-deep), var(--color-secondary-mid)); color: var(--text-main); }
+    .info-bar-inner {
+      width: min(var(--max), calc(100% - 40px)); margin-inline: auto; min-height: 42px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      text-align: center; font-size: 0.92rem; font-weight: 600; padding: 8px 0;
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      transition: transform 320ms var(--ease), background 280ms var(--ease), box-shadow 280ms var(--ease);
+    }
+    .site-header.is-scrolled {
+      background: color-mix(in srgb, var(--bg-main) 86%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header.is-hidden { transform: translateY(-110%); pointer-events: none; }
+    .header-inner { width: calc(100% - 48px); margin-inline: auto; }
+    .header-bar { display: flex; align-items: center; min-height: 76px; }
+    .logo { display: flex; align-items: center; gap: 10px; flex: none; font-weight: 800; font-size: 1.2rem; }
+    .logo-mark { width: 40px; height: 40px; flex: none; }
+    .nav-desktop { flex: 1 1 auto; display: flex; justify-content: space-evenly; align-items: center; min-width: 0; }
+    .nav-link {
+      border: 0; background: transparent; color: var(--text-main); font-weight: 600; font-size: 0.92rem;
+      padding: 8px 10px; border-radius: var(--radius-btn); white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.06); }
+    .header-actions { display: flex; align-items: center; flex: none; gap: 4px; margin-left: auto; }
+    .header-actions .btn { padding: 10px 12px; min-height: 44px; }
+    .menu-toggle { display: none; }
+    .user-chip {
+      display: inline-flex; align-items: center; gap: 8px; max-width: 200px;
+      border: 0; background: transparent; color: var(--text-main); font-weight: 700;
+      border-radius: var(--radius-btn); padding: 4px 12px 4px 4px;
+    }
+    .user-chip:hover { background: rgba(255, 255, 255, 0.06); }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+      color: var(--bg-main); font-weight: 800; font-size: 0.95rem; line-height: 1;
+    }
+    .user-name, .drawer-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9rem; }
+    .drawer-user { display: flex; align-items: center; gap: 10px; padding: 2px 8px 12px; font-weight: 800; }
+
+    .backdrop {
+      position: fixed; inset: 0; background: var(--overlay); z-index: 70;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; width: min(420px, 92vw);
+      background: var(--bg-card); border-right: 1px solid var(--line); z-index: 80;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+      visibility: hidden; clip-path: inset(0 0 0 100%);
+      transition: clip-path 340ms var(--ease), visibility 340ms var(--ease);
+    }
+    .drawer.is-open { visibility: visible; clip-path: inset(0 0 0 0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 18px 8px; }
+    .drawer-head h2 { font-size: 1.3rem; }
+    .drawer-body { padding: 8px 18px 18px; overflow: auto; flex: 1; }
+    .menu-list { display: grid; gap: 4px; }
+    .menu-list a, .menu-list button {
+      width: 100%; text-align: left; border: 0; background: transparent; color: var(--text-main);
+      border-radius: var(--menu-item-radius); padding: 10px 14px; font-weight: 700; display: block;
+    }
+    .menu-list a:hover, .menu-list a:focus-visible, .menu-list button:hover, .menu-list button:focus-visible {
+      outline: none; background: var(--menu-hover); color: var(--accent);
+    }
+    .drawer-auth { display: grid; gap: 8px; padding: 8px 18px 20px; }
+    .popover {
+      position: fixed; z-index: 85; width: min(260px, calc(100vw - 24px));
+      display: grid; gap: 4px; background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--menu-radius); box-shadow: var(--menu-shadow); padding: 6px;
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-6px);
+      transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+    }
+    .popover.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+    .popover a, .popover button {
+      width: 100%; display: flex; border: 0; background: transparent; color: var(--text-main);
+      border-radius: var(--menu-item-radius); padding: 10px 14px; font-weight: 700; text-align: left;
+    }
+    .popover a:hover, .popover a:focus-visible, .popover button:hover, .popover button:focus-visible {
+      outline: none; background: var(--menu-hover); color: var(--accent);
+    }
+
+    .auth-page { position: relative; padding: 36px 0 80px; }
+    .auth-page::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(520px 380px at 12% 8%, var(--glow-violet-soft), transparent 62%),
+        radial-gradient(420px 300px at 92% 88%, var(--glow-gold-soft), transparent 64%);
+    }
+    .auth-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 48px;
+      align-items: start;
+    }
+    .pitch { min-width: 0; }
+    .pitch h1 {
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      line-height: 1.18; font-weight: 800; margin: 12px 0;
+    }
+    .mark { color: var(--color-primary); }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .mark {
+        background: linear-gradient(100deg, var(--color-primary), var(--color-primary-soft));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+    }
+    .lede { color: var(--text-muted); max-width: 38rem; font-size: 1.05rem; }
+    .perks { display: grid; gap: 14px; margin-top: 22px; }
+    .perks li { display: flex; gap: 12px; align-items: flex-start; }
+    .perk-icon {
+      width: 44px; height: 44px; border-radius: 14px; flex: none;
+      display: grid; place-items: center; background: var(--peach); color: var(--color-secondary-soft);
+    }
+    .perk-icon svg { width: 22px; height: 22px; }
+    .pitch-art { position: relative; margin-top: 28px; }
+    .pitch-art::before {
+      content: ""; position: absolute; inset: 8% 6%; pointer-events: none;
+      background: radial-gradient(circle, var(--glow-violet-soft), transparent 68%);
+      filter: blur(10px);
+    }
+    .pitch-svg { position: relative; width: 100%; height: auto; }
+    .float-1, .float-2, .float-3 { transform-box: fill-box; transform-origin: center; }
+    .float-1 { animation: floaty 8.5s ease-in-out infinite; }
+    .float-2 { animation: floaty 9.4s ease-in-out infinite; animation-delay: -2.2s; }
+    .float-3 { animation: floaty 7.6s ease-in-out infinite; animation-delay: -1.1s; }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .js .pitch { animation: rise 380ms var(--ease) both; }
+    .js .auth-card { animation: rise 380ms var(--ease) 90ms both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .auth-card {
+      position: relative; overflow: hidden;
+      width: 100%; min-width: 0; max-width: 100%;
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: 24px; box-shadow: var(--shadow-md); padding: 36px;
+    }
+    .auth-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    }
+    .tabs {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-width: 0; max-width: 100%;
+      padding: 4px; border-radius: var(--radius-btn);
+      background: var(--bg-elevated); border: 1px solid var(--line); margin-bottom: 18px;
+    }
+    .tab-indicator {
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+      border-radius: var(--radius-btn); background: var(--color-primary);
+      transition: transform 280ms var(--ease); z-index: 0;
+    }
+    .tabs[data-active="login"] .tab-indicator,
+    html[data-start-tab="login"] .tabs .tab-indicator { transform: translateX(100%); }
+    .tab {
+      position: relative; z-index: 1; border: 0; background: transparent;
+      color: var(--text-muted); font-weight: 700; min-height: 44px; min-width: 0;
+      border-radius: var(--radius-btn); padding: 10px 12px; white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .tab[aria-selected="true"] { color: var(--bg-main); }
+    html[data-start-tab="login"] #tab-register { color: var(--text-muted); }
+    html[data-start-tab="login"] #tab-login { color: var(--bg-main); }
+    .form-stage { transition: height 320ms var(--ease); min-width: 0; max-width: 100%; }
+    .tab-panel { display: grid; gap: 14px; min-width: 0; max-width: 100%; }
+    .tab-panel > * { min-width: 0; max-width: 100%; }
+    .tab-panel.is-active { animation: fadein 280ms var(--ease); }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    html[data-start-tab="register"] #panel-login { display: none; }
+    html[data-start-tab="login"] #panel-register { display: none; }
+
+    .field { display: grid; gap: 6px; min-width: 0; max-width: 100%; }
+    .field > label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .input-wrap { position: relative; min-width: 0; max-width: 100%; }
+    .input-wrap input {
+      width: 100%; min-width: 0; max-width: 100%; height: 48px; border: 1.5px solid var(--line);
+      background: var(--bg-card-hover); border-radius: var(--radius-field);
+      padding: 12px 44px 12px 14px;
+      transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+    .input-wrap.has-toggle input { padding-right: 86px; }
+    .input-wrap input:focus-visible {
+      outline: 2px solid var(--color-primary); outline-offset: 2px;
+      border-color: var(--color-primary); box-shadow: var(--focus-ring);
+    }
+    .field.is-invalid input { border-color: var(--color-accent); }
+    .field.is-valid input { border-color: rgba(16, 185, 129, 0.75); }
+    .valid-mark {
+      position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
+      width: 22px; height: 22px; color: var(--color-success);
+      display: grid; place-items: center; pointer-events: none;
+    }
+    .has-toggle .valid-mark { right: 46px; }
+    .valid-mark svg { width: 18px; height: 18px; }
+    .ghost-icon {
+      position: absolute; top: 50%; right: 4px; transform: translateY(-50%);
+      width: 40px; height: 40px; border: 0; border-radius: var(--radius-btn);
+      background: transparent; color: var(--text-muted); display: grid; place-items: center;
+    }
+    .ghost-icon svg { width: 20px; height: 20px; }
+    .ghost-icon:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.06); }
+    .hint, .age-note { color: var(--text-muted); font-size: 0.82rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .field-error { color: var(--color-accent-soft); font-size: 0.86rem; font-weight: 700; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .strength { display: grid; gap: 6px; min-width: 0; max-width: 100%; }
+    .strength-bar { display: flex; gap: 6px; min-width: 0; max-width: 100%; }
+    .strength-bar span { flex: 1 1 0; min-width: 0; height: 6px; border-radius: var(--radius-btn); background: rgba(255, 255, 255, 0.12); }
+    .strength[data-level="1"] span:nth-child(-n+1) { background: var(--color-accent); }
+    .strength[data-level="2"] span:nth-child(-n+2) { background: var(--color-primary); }
+    .strength[data-level="3"] span { background: var(--color-success); }
+    .strength-label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .strength[data-level="1"] .strength-label { color: var(--color-accent-soft); }
+    .strength[data-level="2"] .strength-label { color: var(--color-primary-soft); }
+    .strength[data-level="3"] .strength-label { color: var(--color-success); }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; line-height: 1.45; cursor: pointer; min-width: 0; max-width: 100%; }
+    .check > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--color-primary); padding: 0; }
+    .check.is-invalid input { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .text-link, .check a {
+      color: var(--color-primary); font-weight: 700; text-decoration: underline;
+      text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer;
+    }
+    .text-link:hover, .check a:hover { color: var(--color-primary-soft); }
+    .switch-line { color: var(--text-muted); text-align: center; font-size: 0.95rem; }
+    .social-block {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+      container-type: inline-size;
+    }
+    .or {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      color: var(--text-muted); font-size: 0.85rem; font-weight: 700;
+      margin: 0;
+    }
+    .or::before, .or::after { content: ""; height: 1px; background: var(--line); }
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+    .social-row .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      height: 48px;
+      min-height: 48px;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin: 0;
+      position: static;
+      font-size: clamp(13px, 3.5vw, 15px);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .social-row .btn svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      flex-shrink: 0;
+    }
+    .social-row .btn-label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .login-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; max-width: 100%; }
+    .login-row .check { font-size: 0.9rem; flex: 1 1 auto; }
+    .login-row .text-link { min-width: 0; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+    .welcome { display: grid; gap: 12px; justify-items: center; text-align: center; padding-top: 12px; }
+    .welcome h2 { font-size: clamp(1.45rem, 2vw, 1.9rem); line-height: 1.25; }
+    .welcome p { color: var(--text-muted); max-width: 36ch; }
+    .welcome .btn { width: 100%; }
+    .welcome-mark {
+      width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(16, 185, 129, 0.16); color: var(--color-success);
+    }
+    .welcome-mark svg { width: 36px; height: 36px; }
+    .js .welcome-mark { animation: pop 420ms var(--ease); }
+    @keyframes pop {
+      0% { transform: scale(0.86); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    .auth-card.is-shake { animation: shake 360ms var(--ease); }
+
+    .site-footer { background: var(--bg-footer); color: var(--text-main); padding: 64px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .footer-lead { margin: 14px 0 18px; color: var(--text-muted); max-width: 36ch; }
+    .footer-grid h2 { font-size: 1rem; margin-bottom: 12px; }
+    .footer-links { display: grid; gap: 8px; }
+    .footer-links a, .footer-links button {
+      color: var(--text-muted); background: none; border: 0; padding: 0; text-align: left; font: inherit;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+    .socials { display: flex; gap: 8px; }
+    .socials .icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--color-primary); }
+    .footer-note { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 0.92rem; }
+    .about-block, .legal-block { margin-top: 22px; max-width: 70ch; }
+    .about-block h2, .legal-block h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .about-block p, .legal-block p { color: var(--text-muted); }
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(12px);
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg); padding: 12px 18px; border-radius: var(--radius-btn);
+      z-index: 120; opacity: 0; pointer-events: none; max-width: min(520px, calc(100vw - 32px));
+      text-align: center; font-weight: 600;
+      transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+    }
+    .toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1359px) {
+      .nav-desktop, .auth-desktop { display: none !important; }
+      .menu-toggle { display: grid; }
+    }
+    @media (max-width: 1023px) {
+      .auth-layout { grid-template-columns: 1fr; }
+      .pitch-art { max-width: 460px; margin-inline: auto; }
+      .js .pitch { animation-delay: 0ms; }
+      .js .auth-card { animation-delay: 90ms; }
+    }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .auth-card { padding: 24px; }
+    }
+    @media (max-width: 680px) {
+      .container, .header-inner, .info-bar-inner { width: min(var(--max), calc(100% - 32px)); }
+    }
+    @media (max-width: 480px) {
+      .social-row { grid-template-columns: 1fr; }
+      .login-row { font-size: 0.88rem; }
+    }
+    @container (max-width: 400px) {
+      .social-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .js .pitch, .js .auth-card, .welcome-mark, .float-1, .float-2, .float-3 {
+        animation: none !important; opacity: 1; transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
+
+  <div class="info-bar" id="infoBar">
+    <div class="info-bar-inner">
+      <p>ერთჯერადი წვდომა 5 ₾-დან · კოდი მოქმედებს 24 საათს · მეგობრები უფასოდ ერთვებიან</p>
+      <button type="button" class="icon-btn" id="closeInfo" aria-label="შეტყობინების დახურვა">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <div class="header-bar">
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 33 11v14L20 33 7 25V11Z" fill="var(--color-primary)"/>
+            <path d="M20 9.2 28.2 14v8.2L20 26.8 11.8 22.2V14Z" fill="var(--bg-main)"/>
+            <path d="M20 14.5 23.6 16.6v4.2L20 22.9 16.4 20.8v-4.2Z" fill="var(--color-secondary)"/>
+          </svg>
+          <span class="logo-name">თამაშობანა</span>
+        </a>
+        <nav class="nav-desktop" aria-label="მთავარი ნავიგაცია">
+          <a class="nav-link" href="index.html#top">მთავარი</a>
+          <a class="nav-link" href="index.html#catalog">ყველა თამაში</a>
+          <a class="nav-link" href="index.html#catalog">უფასო თამაშები</a>
+          <a class="nav-link" href="index.html#catalog">ფასიანი თამაშები</a>
+          <a class="nav-link" href="index.html#catalog">კატეგორიები</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-secondary auth-desktop" data-auth="guest" href="register.html#login">შესვლა</a>
+          <a class="btn btn-primary auth-desktop" data-auth="guest" href="register.html#register">რეგისტრაცია</a>
+          <button type="button" class="user-chip auth-desktop" data-auth="user" id="userChip" hidden aria-expanded="false" aria-controls="userMenu" aria-haspopup="menu">
+            <span class="avatar" data-user-letter aria-hidden="true"></span>
+            <span class="user-name" data-user-name></span>
+          </button>
+          <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="drawerMenu" aria-label="მენიუ">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-page">
+    <div class="container auth-layout">
+      <section class="pitch">
+        <h1>შემოუერთდი <span class="mark">თამაშობანას</span></h1>
+        <p class="lede">ანგარიში გიხსნის რჩეულებს, შეფასებებს და საერთო კოდს მეგობრებისთვის.</p>
+        <ul class="perks">
+          <li>
+            <span class="perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 19.2S5.6 15.4 5.6 11a3.4 3.4 0 0 1 6.4-2 3.4 3.4 0 0 1 6.4 2c0 4.4-6.4 8.2-6.4 8.2z"/></svg>
+            </span>
+            <span>შეინახე ფავორიტები და შეაფასე თამაშები.</span>
+          </li>
+          <li>
+            <span class="perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8M8 9.5h5"/></svg>
+            </span>
+            <span>მიიღე კოდი და გაუზიარე მეგობრებს.</span>
+          </li>
+          <li>
+            <span class="perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v1.2a2 2 0 0 0 0 4v1.3A2.5 2.5 0 0 1 17.5 18h-11A2.5 2.5 0 0 1 4 15.5v-1.3a2 2 0 0 0 0-4Z"/><path d="M12 8.5v7"/></svg>
+            </span>
+            <span>ერთჯერადი წვდომა 5 ₾-დან ან თვიური პაკეტი.</span>
+          </li>
+        </ul>
+        <div class="pitch-art">
+          <svg class="pitch-svg" viewBox="0 0 560 420" aria-hidden="true">
+            <defs>
+              <linearGradient id="cardStripe" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#F59E0B"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+              <clipPath id="clipA"><rect width="230" height="150" rx="18"/></clipPath>
+              <clipPath id="clipB"><rect width="210" height="142" rx="18"/></clipPath>
+            </defs>
+            <ellipse cx="190" cy="210" rx="150" ry="110" fill="#8B5CF6" opacity="0.16"/>
+            <ellipse cx="380" cy="230" rx="130" ry="96" fill="#F59E0B" opacity="0.1"/>
+            <g transform="translate(36,48)">
+              <g class="float-3">
+                <path d="M30 4 54 18v28L30 60 6 46V18Z" fill="#8B5CF6" opacity="0.28"/>
+                <path d="M78 28 96 38.5V59L78 69.5 60 59V38.5Z" fill="#F59E0B" opacity="0.22"/>
+              </g>
+            </g>
+            <g transform="translate(430,36)">
+              <g class="float-2">
+                <path d="M34 2 62 18v32L34 66 6 50V18Z" fill="none" stroke="#C4B5FD" stroke-width="1.75"/>
+                <path d="M28 22 40 29v14L28 50 16 43V29Z" fill="#F59E0B" opacity="0.35"/>
+              </g>
+            </g>
+            <g transform="translate(118,78) rotate(-8)">
+              <g class="float-1">
+                <g clip-path="url(#clipA)">
+                  <rect width="230" height="150" fill="#1E2235"/>
+                  <rect width="230" height="8" fill="url(#cardStripe)"/>
+                  <rect x="18" y="28" width="92" height="12" rx="6" fill="#F59E0B" opacity="0.9"/>
+                  <rect x="18" y="52" width="150" height="8" rx="4" fill="#9CA3AF" opacity="0.45"/>
+                  <rect x="18" y="68" width="120" height="8" rx="4" fill="#9CA3AF" opacity="0.28"/>
+                  <rect x="18" y="100" width="64" height="28" rx="14" fill="#10B981"/>
+                  <path d="M188 108c0-6 4-10 8.2-10 2.4 0 4.2 1.2 5.8 3.2 1.6-2 3.4-3.2 5.8-3.2 4.2 0 8.2 4 8.2 10 0 8.5-14 15-14 15s-14-6.5-14-15z" fill="#EC4899"/>
+                </g>
+                <rect width="230" height="150" rx="18" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.75"/>
+              </g>
+            </g>
+            <g transform="translate(236,176) rotate(7)">
+              <g class="float-2">
+                <g clip-path="url(#clipB)">
+                  <rect width="210" height="142" fill="#2A2F48"/>
+                  <rect width="210" height="8" fill="#8B5CF6"/>
+                  <rect x="16" y="26" width="70" height="22" rx="11" fill="#141826"/>
+                  <circle cx="30" cy="37" r="4" fill="#F59E0B"/>
+                  <rect x="40" y="34" width="36" height="6" rx="3" fill="#F3F4F6" opacity="0.7"/>
+                  <rect x="16" y="64" width="178" height="10" rx="5" fill="#F3F4F6" opacity="0.16"/>
+                  <rect x="16" y="82" width="140" height="10" rx="5" fill="#F3F4F6" opacity="0.1"/>
+                  <rect x="16" y="104" width="86" height="22" rx="11" fill="#F59E0B"/>
+                </g>
+                <rect width="210" height="142" rx="18" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.75"/>
+              </g>
+            </g>
+            <g transform="translate(458,250)">
+              <g class="float-1">
+                <path d="M28 2 52 16v28L28 58 4 44V16Z" fill="#1E2235" stroke="#F59E0B" stroke-width="1.75"/>
+                <path d="M28 18 38 24v12L28 42 18 36V24Z" fill="#8B5CF6"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="auth-card" id="authCard" aria-label="ანგარიში">
+        <div class="tabs" id="tablist" role="tablist" aria-label="ანგარიში" data-active="register">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button type="button" class="tab" id="tab-register" role="tab" data-name="register" aria-selected="true" aria-controls="panel-register" tabindex="0">რეგისტრაცია</button>
+          <button type="button" class="tab" id="tab-login" role="tab" data-name="login" aria-selected="false" aria-controls="panel-login" tabindex="-1">შესვლა</button>
+        </div>
+
+        <div class="form-stage" id="formStage">
+          <form class="tab-panel is-active" id="panel-register" role="tabpanel" aria-labelledby="tab-register" novalidate>
+            <div class="field" id="wrap-reg-nickname">
+              <label for="reg-nickname">მეტსახელი</label>
+              <div class="input-wrap">
+                <input id="reg-nickname" name="nickname" type="text" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="20" aria-required="true" aria-describedby="reg-nickname-hint" placeholder="მაგალითად, ნინო">
+                <span class="valid-mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 16.8 19 7.2"/></svg></span>
+              </div>
+              <p class="hint" id="reg-nickname-hint">ეს სახელი გამოჩნდება მიმოხილვებსა და თამაშებში.</p>
+              <p class="field-error" id="reg-nickname-error" hidden></p>
+            </div>
+
+            <div class="field" id="wrap-reg-email">
+              <label for="reg-email">ელფოსტა</label>
+              <div class="input-wrap">
+                <input id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" placeholder="შენი ელფოსტა">
+                <span class="valid-mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 16.8 19 7.2"/></svg></span>
+              </div>
+              <p class="field-error" id="reg-email-error" hidden></p>
+            </div>
+
+            <div class="field" id="wrap-reg-password">
+              <label for="reg-password">პაროლი</label>
+              <div class="input-wrap has-toggle">
+                <input id="reg-password" name="password" type="password" autocomplete="new-password" aria-required="true" aria-describedby="reg-password-strength-text" placeholder="მინიმუმ 8 სიმბოლო">
+                <span class="valid-mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 16.8 19 7.2"/></svg></span>
+                <button type="button" class="ghost-icon" data-toggle-password="reg-password" aria-pressed="false" aria-label="პაროლის ჩვენება">
+                  <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6.2 6.5 12 6.5 21.5 12 21.5 12 17.8 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.4"/></svg>
+                  <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M4 5.5 19 19"/><path d="M9.4 6.8A10 10 0 0 1 12 6.5C18 6.5 21.5 12 21.5 12a17 17 0 0 1-3.1 3.5"/><path d="M6.2 8.1C3.9 9.7 2.5 12 2.5 12S6.2 17.5 12 17.5c1.1 0 2.2-.2 3.1-.6"/></svg>
+                </button>
+              </div>
+              <div class="strength" id="reg-password-strength" data-level="0">
+                <div class="strength-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="strength-label" id="reg-password-strength-text">პაროლის სიძლიერე</p>
+              </div>
+              <p class="field-error" id="reg-password-error" hidden></p>
+            </div>
+
+            <div class="field" id="wrap-reg-confirm">
+              <label for="reg-confirm">პაროლის გამეორება</label>
+              <div class="input-wrap has-toggle">
+                <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" aria-required="true" placeholder="გაიმეორე პაროლი">
+                <span class="valid-mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 16.8 19 7.2"/></svg></span>
+                <button type="button" class="ghost-icon" data-toggle-password="reg-confirm" aria-pressed="false" aria-label="პაროლის ჩვენება">
+                  <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6.2 6.5 12 6.5 21.5 12 21.5 12 17.8 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.4"/></svg>
+                  <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M4 5.5 19 19"/><path d="M9.4 6.8A10 10 0 0 1 12 6.5C18 6.5 21.5 12 21.5 12a17 17 0 0 1-3.1 3.5"/><path d="M6.2 8.1C3.9 9.7 2.5 12 2.5 12S6.2 17.5 12 17.5c1.1 0 2.2-.2 3.1-.6"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="reg-confirm-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="check" id="wrap-reg-terms">
+                <input id="reg-terms" name="terms" type="checkbox" aria-required="true">
+                <span>ვეთანხმები <a href="#terms">წესებსა და პირობებს</a> და <a href="#privacy">კონფიდენციალურობის პოლიტიკას</a></span>
+              </label>
+              <p class="field-error" id="reg-terms-error" hidden></p>
+            </div>
+            <label class="check">
+              <input id="reg-news" name="news" type="checkbox">
+              <span>მინდა მივიღო ახალი თამაშებისა და შეთავაზებების შესახებ შეტყობინებები</span>
+            </label>
+            <p class="age-note">თუ 16 წელზე უმცროსი ხარ, რეგისტრაცია მშობლის ან მეურვის დახმარებით გააკეთე.</p>
+
+            <button type="submit" class="btn btn-primary btn-block" id="registerSubmit">
+              <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" hidden><circle cx="12" cy="12" r="8" opacity="0.28"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>
+              <span class="btn-label">ანგარიშის შექმნა</span>
+            </button>
+            <p class="switch-line">უკვე გაქვს ანგარიში? <button type="button" class="text-link" data-switch="login">შესვლა</button></p>
+            <div class="social-block">
+            <div class="or" aria-hidden="true"><span>ან</span></div>
+            <div class="social-row">
+              <button type="button" class="btn btn-secondary" data-soon>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="btn-label">გაგრძელება Google-ით</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-soon>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="9" r="2.2"/><circle cx="16" cy="9.5" r="2"/><path d="M4.4 18.2c.6-2.4 2.2-3.6 4.6-3.6s4 1.2 4.6 3.6"/><path d="M13.2 18.2c.35-1.5 1.4-2.5 2.8-2.5 1.3 0 2.3.8 2.8 2.2"/></svg>
+                <span class="btn-label">გაგრძელება Facebook-ით</span>
+              </button>
+            </div>
+            </div>
+          </form>
+
+          <form class="tab-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" hidden novalidate>
+            <div class="field" id="wrap-login-email">
+              <label for="login-email">ელფოსტა</label>
+              <div class="input-wrap">
+                <input id="login-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" placeholder="შენი ელფოსტა">
+                <span class="valid-mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 16.8 19 7.2"/></svg></span>
+              </div>
+              <p class="field-error" id="login-email-error" hidden></p>
+            </div>
+            <div class="field" id="wrap-login-password">
+              <label for="login-password">პაროლი</label>
+              <div class="input-wrap has-toggle">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" aria-required="true" placeholder="პაროლი">
+                <span class="valid-mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 16.8 19 7.2"/></svg></span>
+                <button type="button" class="ghost-icon" data-toggle-password="login-password" aria-pressed="false" aria-label="პაროლის ჩვენება">
+                  <svg class="icon-show" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6.2 6.5 12 6.5 21.5 12 21.5 12 17.8 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.4"/></svg>
+                  <svg class="icon-hide" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M4 5.5 19 19"/><path d="M9.4 6.8A10 10 0 0 1 12 6.5C18 6.5 21.5 12 21.5 12a17 17 0 0 1-3.1 3.5"/><path d="M6.2 8.1C3.9 9.7 2.5 12 2.5 12S6.2 17.5 12 17.5c1.1 0 2.2-.2 3.1-.6"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="login-password-error" hidden></p>
+            </div>
+            <div class="login-row">
+              <label class="check"><input id="login-remember" type="checkbox"><span>დამიმახსოვრე</span></label>
+              <button type="button" class="text-link" data-soon>დაგავიწყდა პაროლი?</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">
+              <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" hidden><circle cx="12" cy="12" r="8" opacity="0.28"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>
+              <span class="btn-label">შესვლა</span>
+            </button>
+            <p class="switch-line">ახალი ხარ? <button type="button" class="text-link" data-switch="register">რეგისტრაცია</button></p>
+            <div class="social-block">
+            <div class="or" aria-hidden="true"><span>ან</span></div>
+            <div class="social-row">
+              <button type="button" class="btn btn-secondary" data-soon>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="btn-label">გაგრძელება Google-ით</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-soon>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="9" r="2.2"/><circle cx="16" cy="9.5" r="2"/><path d="M4.4 18.2c.6-2.4 2.2-3.6 4.6-3.6s4 1.2 4.6 3.6"/><path d="M13.2 18.2c.35-1.5 1.4-2.5 2.8-2.5 1.3 0 2.3.8 2.8 2.2"/></svg>
+                <span class="btn-label">გაგრძელება Facebook-ით</span>
+              </button>
+            </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="welcome" id="welcome" hidden>
+          <div class="welcome-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.2 10.4 15.2 16.5 9"/></svg>
+          </div>
+          <h2 tabindex="-1" id="welcomeTitle">მოგესალმები!</h2>
+          <p>ანგარიში მზადაა. რჩეულების შენახვა და თამაშების შეფასება ამ მოწყობილობაზე შეგიძლია.</p>
+          <a class="btn btn-primary" href="index.html#catalog">თამაშების ნახვა</a>
+          <a class="btn btn-secondary" href="index.html#catalog">უფასო თამაშების დაწყება</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 33 11v14L20 33 7 25V11Z" fill="var(--color-primary)"/>
+            <path d="M20 9.2 28.2 14v8.2L20 26.8 11.8 22.2V14Z" fill="var(--bg-main)"/>
+            <path d="M20 14.5 23.6 16.6v4.2L20 22.9 16.4 20.8v-4.2Z" fill="var(--color-secondary)"/>
+          </svg>
+          <span>თამაშობანა</span>
+        </a>
+        <p class="footer-lead">ონლაინ სამაგიდო თამაშების კრებული. ერთი მაგიდა, ერთი კოდი და იმდენი მეგობარი, რამდენიც წესები იტევს.</p>
+        <div class="socials">
+          <button type="button" class="icon-btn" data-soon data-soon-text="სოციალური გვერდი მალე დაემატება" aria-label="ფეისბუქი">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-soon data-soon-text="სოციალური გვერდი მალე დაემატება" aria-label="ინსტაგრამი">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-soon data-soon-text="სოციალური გვერდი მალე დაემატება" aria-label="იუთუბი">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21 8.2a3 3 0 0 0-2.1-2.1C17.2 5.6 12 5.6 12 5.6s-5.2 0-6.9.5A3 3 0 0 0 3 8.2 31 31 0 0 0 2.5 12 31 31 0 0 0 3 15.8a3 3 0 0 0 2.1 2.1c1.7.5 6.9.5 6.9.5s5.2 0 6.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-3.8 31 31 0 0 0-.5-3.8zM10.5 15.2V8.8L15.5 12l-5 3.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div>
+        <h2>თამაშები</h2>
+        <div class="footer-links">
+          <a href="index.html#catalog">ახალი</a>
+          <a href="index.html#catalog">პოპულარული</a>
+          <a href="index.html#catalog">ყველა თამაში</a>
+          <a href="index.html#catalog">უფასო</a>
+          <a href="index.html#catalog">ფასიანი</a>
+        </div>
+      </div>
+      <div>
+        <h2>პლატფორმა</h2>
+        <div class="footer-links">
+          <a href="index.html#about">ჩვენ შესახებ</a>
+          <a href="index.html#contact">კონტაქტი</a>
+          <a href="index.html#terms">წესები და პირობები</a>
+          <a href="index.html#privacy">კონფიდენციალურობა</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="about-block" id="about">
+        <h2>ჩვენ შესახებ</h2>
+        <p>თამაშობანა ონლაინ სამაგიდო თამაშების კრებულია. ფიზიკურ ყუთს არ ვყიდით — მეგობრები ერთ მაგიდას ინტერნეტით იზიარებენ. ერთი კოდი საკმარისია, რომ მთელი წრე შემოგიერთდეთ.</p>
+      </div>
+      <div class="about-block" id="contact">
+        <h2>კონტაქტი</h2>
+        <p>კითხვებისთვის მოგვწერეთ: info@tamashobana.ge. ეს გვერდი სადემონსტრაციოა და წერილი ჯერ არ იგზავნება.</p>
+      </div>
+      <div class="legal-block" id="terms">
+        <h2>წესები და პირობები</h2>
+        <p>თამაში იწყება კოდით. ერთჯერადი წვდომა მოქმედებს 24 საათს შეძენიდან. თვიური პაკეტი მოქმედებს ერთ თვეს. მეგობრები კოდით უერთდებიან და დამატებით არ იხდიან. ანგარიშის შექმნა ამ გვერდზე დემოა და პაროლი არ ინახება.</p>
+      </div>
+      <div class="legal-block" id="privacy">
+        <h2>კონფიდენციალურობა</h2>
+        <p>საბანკო მონაცემებს არ ვინახავთ. დემო ანგარიშიდან ბრაუზერში რჩება მხოლოდ მეტსახელი და ელფოსტა. პაროლი არც ღია ტექსტად და არც სხვა სახით არ ინახება.</p>
+      </div>
+      <p class="footer-note">© <span id="year">2026</span> თამაშობანა. ყველა უფლება დაცულია.</p>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawerMenu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <h2 id="menuTitle">მენიუ</h2>
+      <button type="button" class="icon-btn" id="closeMenu" aria-label="მენიუს დახურვა">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <nav class="menu-list" aria-label="მობილური ნავიგაცია">
+        <a href="index.html#top">მთავარი</a>
+        <a href="index.html#catalog">ყველა თამაში</a>
+        <a href="index.html#catalog">უფასო თამაშები</a>
+        <a href="index.html#catalog">ფასიანი თამაშები</a>
+        <a href="index.html#catalog">კატეგორიები</a>
+      </nav>
+    </div>
+    <div class="drawer-auth" data-auth="guest">
+      <a class="btn btn-secondary btn-block" href="register.html#login">შესვლა</a>
+      <a class="btn btn-primary btn-block" href="register.html#register">რეგისტრაცია</a>
+    </div>
+    <div class="drawer-auth" data-auth="user" hidden>
+      <div class="drawer-user">
+        <span class="avatar" data-user-letter aria-hidden="true"></span>
+        <span class="drawer-user-name" data-user-name></span>
+      </div>
+      <div class="menu-list">
+        <a href="index.html#favorites">ჩემი ფავორიტები</a>
+        <button type="button" class="js-logout">გასვლა</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="popover" id="userMenu" hidden role="menu" aria-label="ანგარიშის მენიუ">
+    <a role="menuitem" href="index.html#favorites">ჩემი ფავორიტები</a>
+    <button type="button" role="menuitem" class="js-logout">გასვლა</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    /* ============================================
+       დემო ავტორიზაცია
+       მომავალში registerUser / loginUser ჩანაცვლდება რეალური API-ით.
+       პაროლი არასდროს ინახება: არც localStorage-ში, არც მეხსიერებაში.
+       გასაღებების სახელები იცვლება მხოლოდ AUTH_KEYS-ში.
+       ============================================ */
+    const AUTH_KEYS = {
+      users: "tamashobana-users",
+      session: "tamashobana-session"
+    };
+    const PASS_MIN = 8;
+    const PASS_LETTER = /[A-Za-z\u10A0-\u10FF]/;
+    const PASS_DIGIT = /\d/;
+    const memoryStore = { users: [], session: null };
+    let authPersist = true;
+
+    function sanitizeUser(user) {
+      if (!user || typeof user !== "object") return null;
+      const nickname = String(user.nickname || "").trim();
+      const email = String(user.email || "").trim();
+      if (!nickname || !email) return null;
+      return { nickname: nickname, email: email, createdAt: String(user.createdAt || "") };
+    }
+    function toPublicList(list) {
+      return list.map(sanitizeUser).filter(Boolean).map((user) => ({
+        nickname: user.nickname,
+        email: user.email,
+        createdAt: user.createdAt || new Date().toISOString()
+      }));
+    }
+    function getUsers() {
+      if (authPersist) {
+        try {
+          const raw = localStorage.getItem(AUTH_KEYS.users);
+          if (raw == null) return memoryStore.users.slice();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          const clean = toPublicList(parsed);
+          const leaked = parsed.some((item) => item && typeof item === "object" && ("password" in item || "pass" in item));
+          if (leaked) saveUsers(clean);
+          return clean;
+        } catch (err) {
+          authPersist = false;
+        }
+      }
+      return toPublicList(memoryStore.users);
+    }
+    function saveUsers(users) {
+      const safe = toPublicList(users);
+      memoryStore.users = safe;
+      if (!authPersist) return;
+      try { localStorage.setItem(AUTH_KEYS.users, JSON.stringify(safe)); }
+      catch (err) { authPersist = false; }
+    }
+    function getCurrentUser() {
+      if (authPersist) {
+        try {
+          const raw = localStorage.getItem(AUTH_KEYS.session);
+          if (raw == null) return memoryStore.session ? { nickname: memoryStore.session.nickname, email: memoryStore.session.email } : null;
+          const clean = sanitizeUser(JSON.parse(raw));
+          return clean ? { nickname: clean.nickname, email: clean.email } : null;
+        } catch (err) {
+          authPersist = false;
+        }
+      }
+      const mem = sanitizeUser(memoryStore.session);
+      return mem ? { nickname: mem.nickname, email: mem.email } : null;
+    }
+    function setSession(user) {
+      const clean = user ? { nickname: user.nickname, email: user.email } : null;
+      memoryStore.session = clean;
+      if (!authPersist) return;
+      try {
+        if (clean) localStorage.setItem(AUTH_KEYS.session, JSON.stringify(clean));
+        else localStorage.removeItem(AUTH_KEYS.session);
+      } catch (err) {
+        authPersist = false;
+      }
+    }
+    function passwordMeetsRules(password) {
+      const value = String(password || "");
+      return value.length >= PASS_MIN && PASS_LETTER.test(value) && PASS_DIGIT.test(value);
+    }
+    function registerUser(profile) {
+      const nickname = String(profile.nickname || "").trim();
+      const email = String(profile.email || "").trim();
+      const users = getUsers();
+      if (users.some((user) => user.email.toLowerCase() === email.toLowerCase())) {
+        return { ok: false, code: "exists" };
+      }
+      const record = { nickname: nickname, email: email, createdAt: new Date().toISOString() };
+      users.push(record);
+      saveUsers(users);
+      const session = { nickname: nickname, email: email };
+      setSession(session);
+      return { ok: true, user: session };
+    }
+    function loginUser(email, password) {
+      const users = getUsers();
+      const found = users.find((user) => user.email.toLowerCase() === String(email || "").trim().toLowerCase());
+      if (!found) return { ok: false, code: "missing" };
+      if (!passwordMeetsRules(password)) return { ok: false, code: "password" };
+      const session = { nickname: found.nickname, email: found.email };
+      setSession(session);
+      return { ok: true, user: session };
+    }
+    function logoutUser() {
+      setSession(null);
+    }
+
+    /* ტექსტები და ვალიდაციის შეტყობინებები — აქედან იცვლება */
+    const NICK_RE = /^[\u10A0-\u10FF\u1C90-\u1CBFA-Za-z0-9_]+$/;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const NICK_MIN = 3;
+    const NICK_MAX = 20;
+    const MESSAGES = {
+      nickRequired: "შეიყვანე მეტსახელი",
+      nickShort: "მეტსახელი უნდა იყოს მინიმუმ 3 სიმბოლო",
+      nickLong: "მეტსახელი უნდა იყოს მაქსიმუმ 20 სიმბოლო",
+      nickChars: "მეტსახელში მხოლოდ ქართული ან ლათინური ასოები, ციფრები და ქვედა ტირეა დაშვებული",
+      emailRequired: "შეიყვანე ელფოსტა",
+      emailBad: "ელფოსტის ფორმატი არასწორია",
+      emailExists: "ეს ელფოსტა უკვე რეგისტრირებულია. გსურს",
+      emailExistsLink: "შესვლა",
+      passRequired: "შეიყვანე პაროლი",
+      passShort: "პაროლი უნდა შეიცავდეს მინიმუმ 8 სიმბოლოს",
+      passLetter: "პაროლი უნდა შეიცავდეს მინიმუმ ერთ ასოს",
+      passDigit: "პაროლი უნდა შეიცავდეს მინიმუმ ერთ ციფრს",
+      confirmRequired: "გაიმეორე პაროლი",
+      confirmMismatch: "პაროლები არ ემთხვევა",
+      terms: "გასაგრძელებლად დაეთანხმე წესებსა და პირობებს",
+      loginMissing: "ამ ელფოსტით ანგარიში არ მოიძებნა. გსურს",
+      loginMissingLink: "რეგისტრაცია",
+      soon: "მალე დაემატება",
+      strengthEmpty: "პაროლის სიძლიერე",
+      strengthWeak: "სუსტი",
+      strengthMid: "საშუალო",
+      strengthStrong: "ძლიერი"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeTab = "register";
+    let menuOpen = false;
+    let userMenuOpen = false;
+    let toastTimer = 0;
+    let busy = false;
+
+    function toast(message) {
+      const el = $("toast");
+      el.textContent = message;
+      el.classList.add("is-on");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("is-on"), 2800);
+    }
+    function say(message) {
+      const live = $("live");
+      live.textContent = "";
+      window.setTimeout(() => { live.textContent = message; }, 30);
+    }
+
+    function renderAuthHeader() {
+      const user = getCurrentUser();
+      document.querySelectorAll("[data-auth='guest']").forEach((el) => { el.hidden = !!user; });
+      document.querySelectorAll("[data-auth='user']").forEach((el) => { el.hidden = !user; });
+      if (!user) return;
+      const letter = Array.from(user.nickname)[0] || "?";
+      document.querySelectorAll("[data-user-letter]").forEach((el) => { el.textContent = letter; });
+      document.querySelectorAll("[data-user-name]").forEach((el) => { el.textContent = user.nickname; });
+      const chip = $("userChip");
+      if (chip) chip.setAttribute("aria-label", "ანგარიშის მენიუ, " + user.nickname);
+    }
+
+    function closeUserMenu(restore) {
+      const menu = $("userMenu");
+      const chip = $("userChip");
+      userMenuOpen = false;
+      menu.classList.remove("is-open");
+      if (chip) chip.setAttribute("aria-expanded", "false");
+      const finish = () => { if (!menu.classList.contains("is-open")) menu.hidden = true; };
+      if (reduceMotion) finish();
+      else window.setTimeout(finish, 200);
+      if (restore && chip && chip.getClientRects().length) chip.focus();
+    }
+    function openUserMenu() {
+      const menu = $("userMenu");
+      const chip = $("userChip");
+      menu.hidden = false;
+      const rect = chip.getBoundingClientRect();
+      const width = menu.offsetWidth || 220;
+      const height = menu.offsetHeight || 96;
+      let left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
+      let top = rect.bottom + 8;
+      if (top + height > window.innerHeight - 12) top = Math.max(12, rect.top - height - 8);
+      menu.style.left = left + "px";
+      menu.style.top = top + "px";
+      userMenuOpen = true;
+      chip.setAttribute("aria-expanded", "true");
+      void menu.offsetWidth;
+      menu.classList.add("is-open");
+      const item = menu.querySelector("a, button");
+      if (item) item.focus();
+    }
+
+    function closeDrawer() {
+      const drawer = $("drawerMenu");
+      menuOpen = false;
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      drawer.inert = true;
+      $("backdrop").hidden = true;
+      document.body.classList.remove("lock");
+      $("menuToggle").setAttribute("aria-expanded", "false");
+      $("header").classList.remove("is-hidden");
+    }
+    function openDrawer() {
+      closeUserMenu(false);
+      const drawer = $("drawerMenu");
+      menuOpen = true;
+      $("backdrop").hidden = false;
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      drawer.inert = false;
+      document.body.classList.add("lock");
+      $("menuToggle").setAttribute("aria-expanded", "true");
+      $("header").classList.remove("is-hidden");
+      $("closeMenu").focus();
+    }
+    function trapFocus(container, event) {
+      if (event.key !== "Tab") return;
+      const nodes = [...container.querySelectorAll("a, button, input")].filter((el) => !el.disabled && !el.closest("[hidden]") && el.getClientRects().length);
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+
+    function tabFromHash() {
+      return location.hash === "#login" ? "login" : "register";
+    }
+    function focusFirst(panel) {
+      const input = panel.querySelector("input");
+      if (input) input.focus({ preventScroll: true });
+    }
+    function selectTab(name, options) {
+      const opts = options || {};
+      if (name !== "login" && name !== "register") name = "register";
+      const stage = $("formStage");
+      const current = $("panel-" + activeTab);
+      const next = $("panel-" + name);
+      const tabs = $("tablist");
+      tabs.dataset.active = name;
+      tabs.querySelectorAll("[role='tab']").forEach((tab) => {
+        const on = tab.dataset.name === name;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+      document.title = (name === "login" ? "შესვლა" : "რეგისტრაცია") + " — თამაშობანა";
+      if (!opts.fromHash && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+      if (activeTab === name && !next.hidden) {
+        $("panel-" + (name === "login" ? "register" : "login")).hidden = true;
+        if (opts.focusField) focusFirst(next);
+        return;
+      }
+      const animate = !opts.immediate && !reduceMotion && !current.hidden;
+      if (animate) stage.style.height = stage.offsetHeight + "px";
+      current.hidden = true;
+      current.classList.remove("is-active");
+      next.hidden = false;
+      next.classList.add("is-active");
+      activeTab = name;
+      if (animate) {
+        const end = next.offsetHeight;
+        requestAnimationFrame(() => { stage.style.height = end + "px"; });
+        const done = (event) => {
+          if (event.propertyName !== "height") return;
+          stage.style.height = "auto";
+          stage.removeEventListener("transitionend", done);
+        };
+        stage.addEventListener("transitionend", done);
+        window.setTimeout(() => { stage.style.height = "auto"; }, 400);
+      } else stage.style.height = "auto";
+      if (opts.focusField) focusFirst(next);
+    }
+    function showForms() {
+      $("welcome").hidden = true;
+      $("tablist").hidden = false;
+      $("formStage").hidden = false;
+    }
+    function showWelcome(nickname) {
+      showForms();
+      $("tablist").hidden = true;
+      $("formStage").hidden = true;
+      $("welcome").hidden = false;
+      $("welcomeTitle").textContent = "მოგესალმები, " + nickname + "!";
+      document.title = "თამაშობანა — ანგარიში";
+      document.querySelectorAll("input[type='password']").forEach((input) => {
+        input.value = "";
+        input.dataset.touched = "";
+        setFieldState(input, "", null);
+      });
+      updateStrength("");
+      renderAuthHeader();
+      const title = $("welcomeTitle");
+      if (title.focus) title.focus({ preventScroll: true });
+    }
+    function logoutAndReset() {
+      logoutUser();
+      closeUserMenu(false);
+      renderAuthHeader();
+      if (!$("welcome").hidden) {
+        showForms();
+        selectTab("login", { focusField: false, fromHash: false });
+      }
+    }
+
+    function describedBy(input, invalid) {
+      const ids = [];
+      if (input.id === "reg-nickname") ids.push("reg-nickname-hint");
+      if (input.id === "reg-password") ids.push("reg-password-strength-text");
+      if (invalid) ids.push(input.id + "-error");
+      if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+      else input.removeAttribute("aria-describedby");
+    }
+    function setFieldState(input, message, extra) {
+      const invalid = !!message;
+      const wrap = input.closest(".field");
+      const error = $(input.id + "-error");
+      input.setAttribute("aria-invalid", invalid ? "true" : "false");
+      describedBy(input, invalid);
+      if (input.type === "checkbox") {
+        const check = input.closest(".check");
+        if (check) check.classList.add("is-invalid");
+        if (!invalid && check) check.classList.remove("is-invalid");
+      } else if (wrap) {
+        wrap.classList.toggle("is-invalid", invalid);
+        const showMark = !invalid && input.dataset.touched === "1" && input.value.trim() !== "";
+        wrap.classList.toggle("is-valid", showMark);
+        const mark = wrap.querySelector(".valid-mark");
+        if (mark) mark.hidden = !showMark;
+      }
+      if (!error) return;
+      error.hidden = !invalid;
+      error.textContent = "";
+      if (!invalid) return;
+      error.append(document.createTextNode(message));
+      if (extra) {
+        error.append(document.createTextNode(" "));
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "text-link";
+        link.dataset.switch = extra.tab;
+        link.dataset.copy = extra.copy || "";
+        link.textContent = extra.label;
+        error.append(link);
+        error.append(document.createTextNode("?"));
+      }
+    }
+    function nicknameProblem(value) {
+      const text = value.trim();
+      if (!text) return MESSAGES.nickRequired;
+      if (!NICK_RE.test(text)) return MESSAGES.nickChars;
+      if (text.length < NICK_MIN) return MESSAGES.nickShort;
+      if (text.length > NICK_MAX) return MESSAGES.nickLong;
+      return "";
+    }
+    function emailProblem(value) {
+      const text = value.trim();
+      if (!text) return MESSAGES.emailRequired;
+      if (!EMAIL_RE.test(text)) return MESSAGES.emailBad;
+      return "";
+    }
+    function passwordProblem(value) {
+      if (!value) return MESSAGES.passRequired;
+      if (value.length < PASS_MIN) return MESSAGES.passShort;
+      if (!PASS_LETTER.test(value)) return MESSAGES.passLetter;
+      if (!PASS_DIGIT.test(value)) return MESSAGES.passDigit;
+      return "";
+    }
+    function confirmProblem() {
+      const again = $("reg-confirm").value;
+      if (!again) return MESSAGES.confirmRequired;
+      if (again !== $("reg-password").value) return MESSAGES.confirmMismatch;
+      return "";
+    }
+    function updateStrength(value) {
+      const box = $("reg-password-strength");
+      const label = $("reg-password-strength-text");
+      if (!value) {
+        box.dataset.level = "0";
+        label.textContent = MESSAGES.strengthEmpty;
+        return;
+      }
+      let level = 1;
+      const extra = /[^A-Za-z\u10A0-\u10FF0-9]/.test(value) || (/[a-z]/.test(value) && /[A-Z]/.test(value));
+      if (value.length >= PASS_MIN && PASS_LETTER.test(value) && PASS_DIGIT.test(value)) level = 2;
+      if (value.length >= 12 && PASS_LETTER.test(value) && PASS_DIGIT.test(value) && extra) level = 3;
+      const names = { 1: MESSAGES.strengthWeak, 2: MESSAGES.strengthMid, 3: MESSAGES.strengthStrong };
+      box.dataset.level = String(level);
+      label.textContent = names[level];
+    }
+    function validateInput(input, checkExists) {
+      let message = "";
+      let extra = null;
+      if (input.id === "reg-nickname") message = nicknameProblem(input.value);
+      else if (input.id === "reg-email" || input.id === "login-email") {
+        message = emailProblem(input.value);
+        if (!message && checkExists && input.id === "reg-email") {
+          const exists = getUsers().some((user) => user.email.toLowerCase() === input.value.trim().toLowerCase());
+          if (exists) {
+            message = MESSAGES.emailExists;
+            extra = { tab: "login", copy: "to-login", label: MESSAGES.emailExistsLink };
+          }
+        }
+      } else if (input.id === "reg-password" || input.id === "login-password") message = passwordProblem(input.value);
+      else if (input.id === "reg-confirm") message = confirmProblem();
+      else if (input.id === "reg-terms") message = input.checked ? "" : MESSAGES.terms;
+      setFieldState(input, message, extra);
+      return message;
+    }
+    function shakeCard() {
+      const card = $("authCard");
+      card.classList.remove("is-shake");
+      void card.offsetWidth;
+      card.classList.add("is-shake");
+    }
+    function setBusy(button, on) {
+      busy = on;
+      button.disabled = on;
+      button.setAttribute("aria-busy", on ? "true" : "false");
+      const spinner = button.querySelector(".spinner");
+      if (spinner) spinner.hidden = !on;
+    }
+    function firstInvalid(ids) {
+      let first = null;
+      ids.forEach((id) => {
+        const input = $(id);
+        input.dataset.touched = "1";
+        const message = validateInput(input, false);
+        if (message && !first) first = input;
+      });
+      return first;
+    }
+    function wait(ms) {
+      return new Promise((resolve) => { window.setTimeout(resolve, ms); });
+    }
+
+    function bindPasswordToggles() {
+      document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+        const input = $(button.dataset.togglePassword);
+        button.addEventListener("click", () => {
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          button.setAttribute("aria-pressed", show ? "true" : "false");
+          button.setAttribute("aria-label", show ? "პაროლის დამალვა" : "პაროლის ჩვენება");
+          button.querySelector(".icon-show").hidden = show;
+          button.querySelector(".icon-hide").hidden = !show;
+          input.focus();
+        });
+      });
+    }
+    function bindField(input) {
+      input.addEventListener("blur", () => {
+        input.dataset.touched = "1";
+        validateInput(input, input.id === "reg-email");
+      });
+      input.addEventListener("input", () => {
+        if (input.id === "reg-password") updateStrength(input.value);
+        if (input.dataset.touched === "1") validateInput(input, false);
+        if (input.id === "reg-password" && $("reg-confirm").dataset.touched === "1") validateInput($("reg-confirm"), false);
+      });
+      if (input.type === "checkbox") {
+        input.addEventListener("change", () => {
+          input.dataset.touched = "1";
+          validateInput(input, false);
+        });
+      }
+    }
+
+    async function onRegister(event) {
+      event.preventDefault();
+      if (busy) return;
+      const order = ["reg-nickname", "reg-email", "reg-password", "reg-confirm", "reg-terms"];
+      const bad = firstInvalid(order);
+      if (bad) {
+        bad.focus();
+        shakeCard();
+        say(validateInput(bad, false));
+        return;
+      }
+      const button = $("registerSubmit");
+      setBusy(button, true);
+      const nickname = $("reg-nickname").value.trim();
+      const email = $("reg-email").value.trim();
+      await wait(800);
+      const result = registerUser({ nickname: nickname, email: email });
+      setBusy(button, false);
+      if (!result.ok && result.code === "exists") {
+        $("reg-email").dataset.touched = "1";
+        setFieldState($("reg-email"), MESSAGES.emailExists, { tab: "login", copy: "to-login", label: MESSAGES.emailExistsLink });
+        $("reg-email").focus();
+        shakeCard();
+        say(MESSAGES.emailExists);
+        return;
+      }
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      showWelcome(result.user.nickname);
+    }
+    async function onLogin(event) {
+      event.preventDefault();
+      if (busy) return;
+      const bad = firstInvalid(["login-email", "login-password"]);
+      if (bad) {
+        bad.focus();
+        shakeCard();
+        say(validateInput(bad, false));
+        return;
+      }
+      const button = $("loginSubmit");
+      setBusy(button, true);
+      const email = $("login-email").value.trim();
+      const password = $("login-password").value;
+      await wait(800);
+      const result = loginUser(email, password);
+      setBusy(button, false);
+      if (!result.ok && result.code === "missing") {
+        $("login-email").dataset.touched = "1";
+        setFieldState($("login-email"), MESSAGES.loginMissing, { tab: "register", copy: "to-register", label: MESSAGES.loginMissingLink });
+        $("login-email").focus();
+        shakeCard();
+        say(MESSAGES.loginMissing);
+        return;
+      }
+      if (!result.ok) {
+        setFieldState($("login-password"), MESSAGES.passShort, null);
+        $("login-password").focus();
+        shakeCard();
+        return;
+      }
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      showWelcome(result.user.nickname);
+    }
+
+    function boot() {
+      $("year").textContent = String(new Date().getFullYear());
+      try {
+        if (sessionStorage.getItem("tamashobana-v1-info") === "1") $("infoBar").hidden = true;
+      } catch (err) { /* ინფო ზოლი უბრალოდ ღია რჩება */ }
+      $("closeInfo").addEventListener("click", () => {
+        $("infoBar").hidden = true;
+        try { sessionStorage.setItem("tamashobana-v1-info", "1"); } catch (err) { /* იგნორი */ }
+      });
+
+      renderAuthHeader();
+      const session = getCurrentUser();
+      if (session && location.hash !== "#login" && location.hash !== "#register") {
+        showWelcome(session.nickname);
+        document.documentElement.removeAttribute("data-start-tab");
+      } else {
+        selectTab(tabFromHash(), { immediate: true, fromHash: true, focusField: false });
+        document.documentElement.removeAttribute("data-start-tab");
+      }
+
+      bindPasswordToggles();
+      ["reg-nickname", "reg-email", "reg-password", "reg-confirm", "reg-terms", "login-email", "login-password"].forEach((id) => bindField($(id)));
+      $("panel-register").addEventListener("submit", onRegister);
+      $("panel-login").addEventListener("submit", onLogin);
+      updateStrength("");
+
+      const tablist = $("tablist");
+      tablist.addEventListener("click", (event) => {
+        const tab = event.target.closest("[role='tab']");
+        if (!tab) return;
+        selectTab(tab.dataset.name, { focusField: true });
+      });
+      tablist.addEventListener("keydown", (event) => {
+        const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+        if (!keys.includes(event.key)) return;
+        const tabs = [...tablist.querySelectorAll("[role='tab']")];
+        const index = tabs.indexOf(document.activeElement);
+        if (index < 0) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = tabs.length - 1;
+        tabs[next].focus();
+        selectTab(tabs[next].dataset.name, { focusField: false });
+      });
+      window.addEventListener("hashchange", () => {
+        if (location.hash !== "#login" && location.hash !== "#register") return;
+        showForms();
+        selectTab(location.hash === "#login" ? "login" : "register", { fromHash: true, focusField: true });
+      });
+
+      document.addEventListener("click", (event) => {
+        const soon = event.target.closest("[data-soon]");
+        if (soon) {
+          event.preventDefault();
+          toast(soon.dataset.soonText || MESSAGES.soon);
+        }
+        const sw = event.target.closest("[data-switch]");
+        if (sw) {
+          if (sw.dataset.copy === "to-login") $("login-email").value = $("reg-email").value.trim();
+          if (sw.dataset.copy === "to-register") $("reg-email").value = $("login-email").value.trim();
+          showForms();
+          selectTab(sw.dataset.switch, { focusField: true });
+        }
+        if (event.target.closest(".js-logout")) logoutAndReset();
+        if (event.target.closest("#userChip")) {
+          if (userMenuOpen) closeUserMenu(false);
+          else openUserMenu();
+        } else if (userMenuOpen && !event.target.closest("#userMenu")) closeUserMenu(false);
+        if (event.target.closest("#menuToggle")) {
+          if (menuOpen) closeDrawer();
+          else openDrawer();
+        }
+        if (event.target.closest("#closeMenu") || event.target.id === "backdrop") closeDrawer();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (userMenuOpen) { closeUserMenu(true); return; }
+          if (menuOpen) { closeDrawer(); $("menuToggle").focus(); return; }
+        }
+        if (menuOpen) trapFocus($("drawerMenu"), event);
+        if (!userMenuOpen) return;
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        const options = [...$("userMenu").querySelectorAll("a, button")];
+        const index = options.indexOf(document.activeElement);
+        if (index < 0) return;
+        event.preventDefault();
+        const next = event.key === "ArrowDown" ? Math.min(options.length - 1, index + 1) : Math.max(0, index - 1);
+        options[next].focus();
+      });
+
+      const header = $("header");
+      let lastY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        if (userMenuOpen) closeUserMenu(false);
+        const y = window.scrollY;
+        header.classList.toggle("is-scrolled", y > 8);
+        const down = y > lastY + 8;
+        const up = y < lastY - 8;
+        if (!menuOpen) {
+          if (down && y > 140) header.classList.add("is-hidden");
+          if (up || y < 80) header.classList.remove("is-hidden");
+        } else header.classList.remove("is-hidden");
+        lastY = y;
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        $("formStage").style.height = "auto";
+        closeUserMenu(false);
+        if (window.innerWidth > 1359 && menuOpen) closeDrawer();
+      });
+    }
+    boot();
+  </script>
+</body>
+</html>
